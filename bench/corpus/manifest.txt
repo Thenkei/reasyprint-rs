@@ -1,0 +1,33 @@
+# Public benchmark corpus: expected page counts and checks, verified by
+# tests/public_corpus.rs. Regenerate the documents with
+# `python3 bench/generate.py`; update this file when a change in the
+# generator or the engine legitimately changes a page count.
+# Format: tests/common/manifest.rs. `# slow` documents only run with
+# `cargo test --release --test public_corpus -- --include-ignored`.
+
+# file              pages
+accessible.html     2
+    page 1 contains Application for a field research grant
+    page 2 contains Declarations
+catalog.html        6
+    every page from 1 contains Spring catalogue 2027
+contract.html       10
+    page 1 contains Article 1.
+    every page from 2 contains Master services agreement
+dashboard.html      1
+    page 1 contains Operations dashboard
+invoice.html        2
+    page 2 contains Total due
+    page 2 contains Payment terms
+ledger.html         51
+    every page from 1 contains Counterparty
+    every page from 1 contains Balance carried from the previous page
+letter.html         1
+    page 1 contains Yours sincerely
+multilingual.html   1
+newsletter.html     6
+    page 1 contains The Field Notes
+report.html         21
+    passes 2
+    page 2 contains Contents
+    every page from 3 contains Annual operations review 2026

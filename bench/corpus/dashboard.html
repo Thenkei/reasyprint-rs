@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Operations dashboard</title>
+<meta name="dcterms.created" content="2026-11-14T09:00:00+01:00">
+<meta name="author" content="reasyprint benchmark corpus (synthetic data)">
+<style>
+@font-face { font-family: Sans; src: url(../../tests/fonts/DejaVuSans.ttf) }
+@font-face { font-family: Sans; font-weight: bold; src: url(../fonts/DejaVuSans-Bold.ttf) }
+@font-face { font-family: Serif; src: url(../fonts/DejaVuSerif.ttf) }
+@font-face { font-family: Serif; font-weight: bold; src: url(../fonts/DejaVuSerif-Bold.ttf) }
+@font-face { font-family: Mono; src: url(../fonts/DejaVuSansMono.ttf) }
+
+@page { size: A4 landscape; margin: 12mm; font-family: Sans;
+  @bottom-right { content: "Generated 14 November 2026 · page " counter(page); font-size: 7pt; color: #888 } }
+html { font: 8.5pt/1.35 Sans; color: #1d2733 }
+body { margin: 0 }
+header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8pt }
+header h1 { margin: 0; font-size: 16pt }
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8pt }
+.card { border: .75pt solid #d4dbe3; border-radius: 4pt; padding: 6pt 8pt; background: #fbfcfd }
+.card h2 { margin: 0; font-size: 8pt; text-transform: uppercase; letter-spacing: .06em; color: #667 }
+.value { margin: 2pt 0 0; font-size: 18pt; font-weight: bold }
+.delta { margin: 0 0 3pt; font-size: 8pt }
+.up { color: #2e7d32 } .down { color: #c62828 }
+.wide { display: flex; gap: 8pt; margin-top: 8pt }
+.wide > * { flex: 1; border: .75pt solid #d4dbe3; border-radius: 4pt; padding: 6pt }
+.wide h2 { margin: 0 0 4pt; font-size: 10pt }
+table { width: 100%; border-collapse: collapse }
+th, td { padding: 2pt 4pt; border-bottom: .5pt solid #e1e6eb; text-align: left }
+.num { text-align: right; font-variant-numeric: tabular-nums }
+</style>
+</head>
+<body>
+
+<header><h1>Operations dashboard</h1><span>Copperleaf Studio · November 2026 · synthetic data</span></header>
+<section class="grid"><div class="card"><h2>Revenue</h2><p class="value">794.6</p><p class="delta up">+12.7 % vs October</p><svg role="img" aria-label="Revenue over 20 days" width="114" height="40" viewBox="0 0 114 40" xmlns="http://www.w3.org/2000/svg"><polyline points="0,20.1 6,22.4 12,27.2 18,25.7 24,26.0 30,23.5 36,24.7 42,22.1 48,24.3 54,21.4 60,19.2 66,20.0 72,19.6 78,17.9 84,20.8 90,20.3 96,17.4 102,19.6 108,16.7 114,14.9" fill="none" stroke="#2f6f9f" stroke-width="1.5"/></svg></div><div class="card"><h2>Orders</h2><p class="value">845.0</p><p class="delta down">-1.9 % vs October</p><svg role="img" aria-label="Orders over 20 days" width="114" height="40" viewBox="0 0 114 40" xmlns="http://www.w3.org/2000/svg"><polyline points="0,23.9 6,21.0 12,18.1 18,18.6 24,22.5 30,25.4 36,24.1 42,26.1 48,21.8 54,21.0 60,23.8 66,22.3 72,23.7 78,19.5 84,15.6 90,15.5 96,14.1 102,12.2 108,9.2 114,4.7" fill="none" stroke="#2f6f9f" stroke-width="1.5"/></svg></div><div class="card"><h2>Active users</h2><p class="value">38.1</p><p class="delta down">-1.2 % vs October</p><svg role="img" aria-label="Active users over 20 days" width="114" height="40" viewBox="0 0 114 40" xmlns="http://www.w3.org/2000/svg"><polyline points="0,19.0 6,20.9 12,20.0 18,24.0 24,20.3 30,20.1 36,23.8 42,22.2 48,24.0 54,26.9 60,27.1 66,30.6 72,33.3 78,29.8 84,27.9 90,32.6 96,29.9 102,34.6 108,36.2 114,32.3" fill="none" stroke="#2f6f9f" stroke-width="1.5"/></svg></div><div class="card"><h2>Churn</h2><p class="value">623.4</p><p class="delta down">-2.8 % vs October</p><svg role="img" aria-label="Churn over 20 days" width="114" height="40" viewBox="0 0 114 40" xmlns="http://www.w3.org/2000/svg"><polyline points="0,21.2 6,22.2 12,25.8 18,21.0 24,25.3 30,26.0 36,23.7 42,24.7 48,20.0 54,22.5 60,17.9 66,14.1 72,12.5 78,8.8 84,9.3 90,6.1 96,3.2 102,3.1 108,3.4 114,2.0" fill="none" stroke="#2f6f9f" stroke-width="1.5"/></svg></div><div class="card"><h2>NPS</h2><p class="value">414.6</p><p class="delta down">-9.4 % vs October</p><svg role="img" aria-label="NPS over 20 days" width="114" height="40" viewBox="0 0 114 40" xmlns="http://www.w3.org/2000/svg"><polyline points="0,17.6 6,19.9 12,20.0 18,17.3 24,20.4 30,25.0 36,28.6 42,27.8 48,29.1 54,31.4 60,31.9 66,27.8 72,30.2 78,31.0 84,27.4 90,26.3 96,28.5 102,28.8 108,29.0 114,32.4" fill="none" stroke="#2f6f9f" stroke-width="1.5"/></svg></div><div class="card"><h2>Tickets</h2><p class="value">383.3</p><p class="delta down">-2.8 % vs October</p><svg role="img" aria-label="Tickets over 20 days" width="114" height="40" viewBox="0 0 114 40" xmlns="http://www.w3.org/2000/svg"><polyline points="0,17.1 6,18.8 12,17.2 18,12.7 24,8.7 30,9.9 36,8.9 42,10.6 48,11.6 54,11.7 60,8.9 66,4.7 72,6.7 78,11.4 84,11.9 90,16.2 96,20.7 102,18.0 108,21.8 114,19.7" fill="none" stroke="#2f6f9f" stroke-width="1.5"/></svg></div><div class="card"><h2>Uptime</h2><p class="value">368.0</p><p class="delta up">+16.2 % vs October</p><svg role="img" aria-label="Uptime over 20 days" width="114" height="40" viewBox="0 0 114 40" xmlns="http://www.w3.org/2000/svg"><polyline points="0,16.6 6,20.8 12,23.8 18,19.5 24,18.4 30,19.1 36,16.4 42,13.4 48,13.5 54,13.8 60,17.6 66,18.9 72,22.4 78,21.1 84,20.1 90,23.5 96,22.3 102,26.2 108,30.0 114,28.6" fill="none" stroke="#2f6f9f" stroke-width="1.5"/></svg></div><div class="card"><h2>Lead time</h2><p class="value">467.6</p><p class="delta up">+15.0 % vs October</p><svg role="img" aria-label="Lead time over 20 days" width="114" height="40" viewBox="0 0 114 40" xmlns="http://www.w3.org/2000/svg"><polyline points="0,18.8 6,16.8 12,20.4 18,17.2 24,21.2 30,20.1 36,16.1 42,12.2 48,8.4 54,8.9 60,7.0 66,4.2 72,7.7 78,3.5 84,2.0 90,2.6 96,2.0 102,2.5 108,4.7 114,2.6" fill="none" stroke="#2f6f9f" stroke-width="1.5"/></svg></div></section>
+<section class="wide">
+  <div><h2>Daily volume</h2><svg role="img" aria-label="Daily volume over 24 days" width="360" height="120" viewBox="0 0 360 120" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="120" fill="#f6f8fa"/><polyline points="0.0,63.5 15.7,73.6 31.3,63.9 47.0,58.7 62.6,53.3 78.3,59.6 93.9,61.0 109.6,52.7 125.2,60.1 140.9,56.3 156.5,58.4 172.2,66.3 187.8,61.1 203.5,58.1 219.1,66.1 234.8,69.3 250.4,59.0 266.1,65.8 281.7,61.3 297.4,68.1 313.0,63.0 328.7,62.8 344.3,55.2 360.0,48.8" fill="none" stroke="#b5482b" stroke-width="2"/></svg></div>
+  <div><h2>By region</h2><table><thead><tr><th>Region</th><th class=num>Mon</th><th class=num>Tue</th><th class=num>Wed</th><th class=num>Thu</th><th class=num>Fri</th></tr></thead><tbody><tr><td>Paris</td><td class=num>145</td><td class=num>931</td><td class=num>899</td><td class=num>378</td><td class=num>452</td></tr><tr><td>Lyon</td><td class=num>372</td><td class=num>448</td><td class=num>114</td><td class=num>165</td><td class=num>594</td></tr><tr><td>Bordeaux</td><td class=num>958</td><td class=num>362</td><td class=num>366</td><td class=num>360</td><td class=num>564</td></tr><tr><td>London</td><td class=num>521</td><td class=num>534</td><td class=num>460</td><td class=num>112</td><td class=num>810</td></tr><tr><td>Amsterdam</td><td class=num>167</td><td class=num>335</td><td class=num>915</td><td class=num>699</td><td class=num>733</td></tr><tr><td>Zürich</td><td class=num>324</td><td class=num>628</td><td class=num>843</td><td class=num>113</td><td class=num>836</td></tr></tbody></table></div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quarterly summary in three scripts</title>
+<meta name="dcterms.created" content="2026-11-14T09:00:00+01:00">
+<meta name="author" content="reasyprint benchmark corpus (synthetic data)">
+<style>
+@font-face { font-family: Sans; src: url(../../tests/fonts/DejaVuSans.ttf) }
+@font-face { font-family: Sans; font-weight: bold; src: url(../fonts/DejaVuSans-Bold.ttf) }
+@font-face { font-family: Serif; src: url(../fonts/DejaVuSerif.ttf) }
+@font-face { font-family: Serif; font-weight: bold; src: url(../fonts/DejaVuSerif-Bold.ttf) }
+@font-face { font-family: Mono; src: url(../fonts/DejaVuSansMono.ttf) }
+
+@page { size: A4; margin: 20mm; font-family: Sans;
+  @bottom-center { content: counter(page); font-size: 8pt } }
+html { font: 11pt/1.6 Sans; color: #1b1b1b }
+body { margin: 0 }
+h1 { font-size: 18pt; margin: 0 0 10pt }
+h2 { font-size: 13pt; margin: 16pt 0 6pt; color: #1f4e79 }
+section { margin-bottom: 10pt }
+[dir=rtl] { text-align: right }
+.mixed { border-left: 2pt solid #1f4e79; padding-left: 8pt }
+ul { margin: 0; padding: 0 0 0 18pt }
+[dir=rtl] ul { padding: 0 18pt 0 0 }
+table { border-collapse: collapse; width: 100% }
+th, td { border: .5pt solid #aab; padding: 3pt 6pt }
+</style>
+</head>
+<body>
+
+<h1>Quarterly summary in three scripts</h1>
+<section><h2>English</h2><p>This document summarises the third-quarter results. Sales rose in every region and operating costs fell compared with last year.</p></section>
+<section dir="rtl" lang="ar"><h2>العربية</h2><p>تقدم هذه الوثيقة ملخصا لنتائج الربع الثالث. ارتفعت المبيعات في جميع المناطق، وانخفضت التكاليف التشغيلية مقارنة بالعام الماضي.</p><ul><li>المبيعات: ‎+12 %‎</li><li>التكاليف: ‎−4 %‎</li></ul></section>
+<section dir="rtl" lang="he"><h2>עברית</h2><p>מסמך זה מציג סיכום של תוצאות הרבעון השלישי. המכירות עלו בכל האזורים, והעלויות התפעוליות ירדו בהשוואה לשנה שעברה.</p><ul><li>מכירות: ‎+12 %‎</li><li>עלויות: ‎−4 %‎</li></ul></section>
+<section class="mixed"><h2>Mixed direction</h2>
+<p>The Arabic name <bdi lang="ar">شركة الشمال</bdi> and the Hebrew name <bdi lang="he">חברת הצפון</bdi> appear inside an English sentence, followed by order number 4417.</p>
+<p dir="rtl" lang="he">ההזמנה של <bdi lang="en">Northwind Instruments</bdi> נשלחה ב־14 בנובמבר 2026.</p>
+</section>
+<section><h2>Glossary</h2><table><thead><tr><th>English</th><th>العربية</th><th>עברית</th></tr></thead><tbody><tr><td>Revenue</td><td dir="rtl" lang="ar">الإيرادات</td><td dir="rtl" lang="he">הכנסות</td></tr><tr><td>Costs</td><td dir="rtl" lang="ar">التكاليف</td><td dir="rtl" lang="he">עלויות</td></tr><tr><td>Margin</td><td dir="rtl" lang="ar">الهامش</td><td dir="rtl" lang="he">מרווח</td></tr><tr><td>Customers</td><td dir="rtl" lang="ar">العملاء</td><td dir="rtl" lang="he">לקוחות</td></tr></tbody></table></section>
+
+</body>
+</html>

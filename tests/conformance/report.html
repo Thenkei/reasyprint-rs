@@ -1,0 +1,137 @@
+<!doctype html>
+<!--
+  Fictional example with invented holdings, returns and transactions.
+  Conformance document: a multi-page report validated with veraPDF in CI
+  (scripts/verapdf.sh). It uses only the bundled DejaVu Sans so that it
+  renders the same on every machine. Keep it free of warnings.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quarterly portfolio report</title>
+<meta name="dcterms.created" content="2026-03-01T09:30:00+01:00">
+<meta name="author" content="reasyprint conformance suite">
+<style>
+  @font-face { font-family: Dejavu; src: url(../fonts/DejaVuSans.ttf) }
+  @page {
+    size: A4;
+    margin: 20mm 18mm 22mm;
+    /* Margin boxes inherit from the page, not from the document. */
+    font-family: Dejavu;
+    @bottom-left { content: string(section); font-size: 8pt; color: #555 }
+    @bottom-right { content: "Page " counter(page) " of " counter(pages); font-size: 8pt; color: #555 }
+  }
+  @page :first { @bottom-left { content: none } }
+  html { font: 10pt/1.45 Dejavu; color: #1a1a1a }
+  body { margin: 0 }
+  h1 { font-size: 20pt; margin: 0 0 6pt; color: #0b3d63 }
+  h2 { font-size: 14pt; margin: 18pt 0 6pt; color: #0b3d63; string-set: section content() }
+  h3 { font-size: 11pt; margin: 12pt 0 4pt }
+  p { margin: 0 0 6pt; text-align: justify; hyphens: auto }
+  a { color: #0b5cad }
+  .lead { font-size: 11pt; color: #333 }
+  .cards { display: flex; gap: 8pt; margin: 10pt 0 }
+  .card { flex: 1; padding: 8pt; border: 1pt solid #c9d6e2; border-radius: 4pt;
+          box-shadow: 0 1pt 3pt rgba(0, 0, 0, .25) }
+  .card strong { display: block; font-size: 14pt }
+  .muted { color: #666; border-style: dashed }
+  table { width: 100%; border-collapse: collapse; margin: 6pt 0 }
+  th, td { border: .5pt solid #9aa9b8; padding: 3pt 5pt }
+  thead th { background: #e8eef4; text-align: left }
+  td.num { text-align: right; font-variant-numeric: tabular-nums }
+  figure { margin: 10pt 0; break-inside: avoid }
+  figcaption { font-size: 8.5pt; color: #555 }
+  .logo { float: right; width: 48pt; height: 16pt }
+  .badge { display: inline-block; padding: 1pt 4pt; border-radius: 2pt;
+           background: #0b3d63; color: #fff; font-size: 8pt; transform: rotate(-2deg) }
+  .page-break { break-before: page }
+</style>
+</head>
+<body>
+  <img class="logo" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAEElEQVR42mM4Y2wMRAwQCgAj6gTJMR+zyAAAAABJRU5ErkJggg==">
+  <h1>Quarterly portfolio report</h1>
+  <p class="lead">First quarter 2026, prepared for the conformance suite. <span class="badge">Draft</span></p>
+
+  <h2>Summary</h2>
+  <p>
+    The portfolio returned 3.2% over the quarter against 2.7% for its benchmark.
+    Allocation stayed within the agreed ranges; the details are in the
+    <a href="#allocation">allocation section</a> and the methodology is published at
+    <a href="https://example.org/methodology">example.org/methodology</a>.
+  </p>
+  <div class="cards">
+    <div class="card"><strong>3.2%</strong> Quarterly return</div>
+    <div class="card"><strong>2.7%</strong> Benchmark</div>
+    <div class="card muted"><strong>4.1</strong> Volatility (annualised)</div>
+  </div>
+
+  <h2 id="allocation">Allocation</h2>
+  <figure>
+    <svg width="320" height="90" viewBox="0 0 320 90" role="img" aria-label="Allocation by asset class: equities 55%, bonds 35%, cash 10%">
+      <rect x="0" y="10" width="176" height="24" fill="#0b3d63"/>
+      <rect x="176" y="10" width="112" height="24" fill="#3a7fb8"/>
+      <rect x="288" y="10" width="32" height="24" fill="#a9c8e3"/>
+      <rect x="0" y="50" width="320" height="2" fill="#9aa9b8"/>
+    </svg>
+    <figcaption>Allocation by asset class at the end of the quarter.</figcaption>
+  </figure>
+  <ul>
+    <li>Equities: 55%, within the 45–65% range.</li>
+    <li>Bonds: 35%, within the 25–45% range.</li>
+    <li>Cash: 10%, at the top of its range.</li>
+  </ul>
+
+  <h3>Positions</h3>
+  <table>
+    <thead>
+      <tr><th scope="col">Instrument</th><th scope="col">Class</th><th scope="col">Weight</th><th scope="col">Return</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">World equity index fund</th><td>Equities</td><td class="num">32.0%</td><td class="num">4.8%</td></tr>
+      <tr><th scope="row">European equity fund</th><td>Equities</td><td class="num">23.0%</td><td class="num">3.9%</td></tr>
+      <tr><th scope="row">Government bonds 2030</th><td>Bonds</td><td class="num">20.0%</td><td class="num">0.9%</td></tr>
+      <tr><th scope="row">Corporate bond fund</th><td>Bonds</td><td class="num">15.0%</td><td class="num">1.6%</td></tr>
+      <tr><th scope="row">Money market fund</th><td>Cash</td><td class="num">10.0%</td><td class="num">0.8%</td></tr>
+    </tbody>
+    <tfoot>
+      <tr><th scope="row">Total</th><td></td><td class="num">100.0%</td><td class="num">3.2%</td></tr>
+    </tfoot>
+  </table>
+
+  <h2 class="page-break">Transactions</h2>
+  <p>Every transaction of the quarter, in date order. The table header repeats on each page.</p>
+  <table>
+    <thead>
+      <tr><th scope="col">Date</th><th scope="col">Operation</th><th scope="col">Instrument</th><th scope="col">Amount (EUR)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>2026-01-05</td><td>Purchase</td><td>World equity index fund</td><td class="num">12 500.00</td></tr>
+      <tr><td>2026-01-09</td><td>Dividend</td><td>European equity fund</td><td class="num">312.40</td></tr>
+      <tr><td>2026-01-14</td><td>Sale</td><td>Government bonds 2030</td><td class="num">4 000.00</td></tr>
+      <tr><td>2026-01-20</td><td>Purchase</td><td>Corporate bond fund</td><td class="num">3 750.00</td></tr>
+      <tr><td>2026-01-27</td><td>Fee</td><td>Management fee</td><td class="num">−85.20</td></tr>
+      <tr><td>2026-02-02</td><td>Purchase</td><td>Money market fund</td><td class="num">2 000.00</td></tr>
+      <tr><td>2026-02-06</td><td>Coupon</td><td>Government bonds 2030</td><td class="num">220.00</td></tr>
+      <tr><td>2026-02-11</td><td>Purchase</td><td>European equity fund</td><td class="num">6 000.00</td></tr>
+      <tr><td>2026-02-17</td><td>Sale</td><td>World equity index fund</td><td class="num">1 500.00</td></tr>
+      <tr><td>2026-02-24</td><td>Fee</td><td>Management fee</td><td class="num">−84.90</td></tr>
+      <tr><td>2026-03-02</td><td>Purchase</td><td>Corporate bond fund</td><td class="num">2 250.00</td></tr>
+      <tr><td>2026-03-09</td><td>Dividend</td><td>World equity index fund</td><td class="num">498.15</td></tr>
+      <tr><td>2026-03-16</td><td>Sale</td><td>Money market fund</td><td class="num">1 000.00</td></tr>
+      <tr><td>2026-03-23</td><td>Purchase</td><td>Government bonds 2030</td><td class="num">5 000.00</td></tr>
+      <tr><td>2026-03-30</td><td>Fee</td><td>Management fee</td><td class="num">−86.05</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Notes</h2>
+  <ol>
+    <li>Returns are net of fees and expressed in euros.</li>
+    <li>Past performance does not predict future returns.</li>
+    <li>Weights are rounded to one decimal and may not add up exactly.</li>
+  </ol>
+  <figure>
+    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAEUlEQVR42mMwTjvTAMIMMAYAQawHlVy1OJkAAAAASUVORK5CYII=" alt="Signature of the portfolio manager" width="80" height="30">
+    <figcaption>Approved by the portfolio manager.</figcaption>
+  </figure>
+</body>
+</html>

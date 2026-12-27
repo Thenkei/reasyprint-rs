@@ -1,0 +1,65 @@
+<!doctype html>
+<!--
+  Fictional example with invented figures.
+  Conformance document: several languages and scripts, bidirectional text,
+  hyphenation, columns and grid, validated with veraPDF in CI
+  (scripts/verapdf.sh). Every character must be covered by the bundled
+  DejaVu Sans: a system fallback font would make the output machine-dependent.
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Lettre d’information multilingue</title>
+<meta name="dcterms.created" content="2026-03-01T09:30:00+01:00">
+<style>
+  @font-face { font-family: Dejavu; src: url(../fonts/DejaVuSans.ttf) }
+  @page { size: A4; margin: 20mm; font-family: Dejavu; @bottom-center { content: counter(page) " / " counter(pages); font-size: 8pt } }
+  html { font: 10pt/1.5 Dejavu }
+  body { margin: 0 }
+  h1 { font-size: 18pt; margin: 0 0 8pt }
+  h2 { font-size: 12pt; margin: 14pt 0 4pt; column-span: all }
+  p { margin: 0 0 6pt }
+  .columns { columns: 2; column-gap: 14pt; column-rule: .5pt solid #bbb; text-align: justify; hyphens: auto }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6pt; margin: 8pt 0 }
+  .grid > div { border: .5pt solid #888; padding: 4pt; border-radius: 3pt }
+  .rtl { direction: rtl; text-align: start; border-right: 2pt solid #0b3d63; padding-right: 6pt }
+</style>
+</head>
+<body>
+  <h1>Lettre d’information</h1>
+  <div class="columns">
+    <h2>Marchés</h2>
+    <p>
+      Les marchés actions ont progressé au cours du trimestre, portés par la
+      désinflation et par des résultats d’entreprises supérieurs aux attentes.
+      Les rendements obligataires se sont stabilisés après une année de forte
+      volatilité, et les banques centrales ont confirmé une politique monétaire
+      prudente. La diversification internationale reste la meilleure protection
+      contre les retournements de conjoncture.
+    </p>
+    <p lang="en">
+      In English, the same paragraph reads: equity markets rose over the quarter,
+      supported by disinflation and by company earnings above expectations, while
+      bond yields stabilised after a year of high volatility.
+    </p>
+    <p lang="de">
+      Auf Deutsch: Die Aktienmärkte stiegen im Quartal, getragen von nachlassender
+      Inflation und Unternehmensgewinnen über den Erwartungen.
+    </p>
+  </div>
+
+  <h2>Chiffres clés</h2>
+  <div class="grid">
+    <div><strong>+3,2 %</strong><br>Performance</div>
+    <div><strong>2,7 %</strong><br>Indice de référence</div>
+    <div><strong>1 250 000 €</strong><br>Encours</div>
+  </div>
+
+  <h2>Autres langues</h2>
+  <p class="rtl" lang="ar" dir="rtl">ارتفعت أسواق الأسهم خلال الربع بنسبة 3٫2٪.</p>
+  <p class="rtl" lang="he" dir="rtl">שוקי המניות עלו ברבעון.</p>
+  <p lang="el">Οι αγορές μετοχών ανέβηκαν κατά τη διάρκεια του τριμήνου.</p>
+  <p lang="ru">Фондовые рынки выросли за квартал.</p>
+  <p>Texte mêlé : le fonds <bdi lang="ar">صندوق الأسهم</bdi> a progressé de 3,2 %.</p>
+</body>
+</html>

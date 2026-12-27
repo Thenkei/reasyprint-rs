@@ -1,0 +1,58 @@
+/* User-agent defaults for HTML, aligned with the HTML rendering section and WeasyPrint's html5_ua.css. */
+html, body, address, article, aside, blockquote, details, dialog, dd, div, dl, dt,
+fieldset, figcaption, figure, footer, form, h1, h2, h3, h4, h5, h6, header, hgroup,
+hr, main, nav, ol, p, pre, search, section, summary, ul, center, legend { display: block }
+head, link, meta, script, style, template, title, base, noscript, datalist, param, source, track, area, [hidden] { display: none }
+li { display: list-item }
+table { display: table; border-spacing: 2px; border-collapse: separate; box-sizing: border-box; text-indent: 0 }
+thead { display: table-header-group }
+tbody { display: table-row-group }
+tfoot { display: table-footer-group }
+tr { display: table-row }
+td, th { display: table-cell; padding: 1px; vertical-align: middle }
+th { font-weight: bold; text-align: center }
+col { display: table-column }
+colgroup { display: table-column-group }
+caption { display: table-caption; text-align: center }
+img, svg, input, button, select, textarea { display: inline-block }
+
+body { margin: 8px }
+p, dl { margin: 1em 0 }
+blockquote, figure { margin: 1em 40px }
+dd { margin-inline-start: 40px }
+hr { border: 1px solid gray; margin: .5em auto; color: gray }
+pre { margin: 1em 0; white-space: pre; font-family: monospace }
+ul, ol { margin: 1em 0; padding-inline-start: 40px }
+ul { list-style-type: disc }
+ol { list-style-type: decimal }
+ul ul, ol ul { list-style-type: circle }
+ul ul, ul ol, ol ul, ol ol { margin-top: 0; margin-bottom: 0 }
+ul ul ul, ol ul ul, ul ol ul, ol ol ul { list-style-type: square }
+
+h1 { font-size: 2em; margin: .67em 0; font-weight: bold; bookmark-level: 1 }
+h2 { font-size: 1.5em; margin: .83em 0; font-weight: bold; bookmark-level: 2 }
+h3 { font-size: 1.17em; margin: 1em 0; font-weight: bold; bookmark-level: 3 }
+h4 { margin: 1.33em 0; font-weight: bold; bookmark-level: 4 }
+h5 { font-size: .83em; margin: 1.67em 0; font-weight: bold; bookmark-level: 5 }
+h6 { font-size: .67em; margin: 2.33em 0; font-weight: bold; bookmark-level: 6 }
+
+b, strong { font-weight: bold }
+i, em, cite, dfn, var, address { font-style: italic }
+code, kbd, samp, tt { font-family: monospace }
+small { font-size: smaller }
+big { font-size: larger }
+sub { vertical-align: sub; font-size: smaller }
+sup { vertical-align: super; font-size: smaller }
+u, ins { text-decoration: underline }
+s, strike, del { text-decoration: line-through }
+mark { background: yellow; color: black }
+center { text-align: center }
+nobr { white-space: nowrap }
+
+/* Bidirectional text (HTML rendering section, "Bidirectional text"). `dir="auto"` and a
+   bare <bdi> take their direction from their content when the box tree is built. */
+[dir=ltr], [dir=LTR] { direction: ltr }
+[dir=rtl], [dir=RTL] { direction: rtl }
+[dir], bdi { unicode-bidi: isolate }
+bdo, bdo[dir] { unicode-bidi: isolate-override }
+:link { color: #0000EE; text-decoration: underline }

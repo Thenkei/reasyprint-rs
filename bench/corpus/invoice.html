@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Invoice</title>
+<meta name="dcterms.created" content="2026-11-14T09:00:00+01:00">
+<meta name="author" content="reasyprint benchmark corpus (synthetic data)">
+<style>
+@font-face { font-family: Sans; src: url(../../tests/fonts/DejaVuSans.ttf) }
+@font-face { font-family: Sans; font-weight: bold; src: url(../fonts/DejaVuSans-Bold.ttf) }
+@font-face { font-family: Serif; src: url(../fonts/DejaVuSerif.ttf) }
+@font-face { font-family: Serif; font-weight: bold; src: url(../fonts/DejaVuSerif-Bold.ttf) }
+@font-face { font-family: Mono; src: url(../fonts/DejaVuSansMono.ttf) }
+
+@page { size: A4; margin: 18mm 16mm 20mm; font-family: Sans;
+  @bottom-right { content: "Page " counter(page) " / " counter(pages); font-size: 8pt; color: #666 } }
+html { font: 9.5pt/1.4 Sans; color: #1d232a }
+body { margin: 0 }
+header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14pt }
+.brand { font-size: 18pt; font-weight: bold; color: #1f4e79 }
+.meta { text-align: right; font-size: 9pt }
+.meta h1 { font-size: 14pt; font-weight: bold; margin: 0 }
+.parties { display: grid; grid-template-columns: 1fr 1fr; gap: 16pt; margin-bottom: 14pt }
+.parties h2 { font-size: 8pt; text-transform: uppercase; letter-spacing: .08em; color: #667; margin: 0 0 3pt }
+.parties p { margin: 0 }
+table { width: 100%; border-collapse: collapse }
+thead th { background: #1f4e79; color: #fff; text-align: left; padding: 4pt 5pt; font-weight: bold }
+td { padding: 3pt 5pt; border-bottom: .5pt solid #d5dbe1 }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums }
+tbody tr:nth-child(even) td { background: #f5f7f9 }
+tfoot td { border: none; padding: 2pt 5pt }
+tfoot tr.total td { font-weight: bold; font-size: 11pt; border-top: 1.5pt solid #1f4e79; padding-top: 4pt }
+.terms { margin-top: 16pt; font-size: 8.5pt; color: #444; break-inside: avoid }
+.terms h2 { font-size: 10pt; margin: 0 0 4pt; color: #1f4e79 }
+</style>
+</head>
+<body>
+
+<header>
+  <div><div class="brand">Copperleaf Studio</div><p>105 Mill Road<br>8001 Zürich<br>VAT FR95 285765286</p></div>
+  <div class="meta"><h1>Invoice INV-2026-7014</h1>Issued 14 November 2026<br>Due 14 December 2026</div>
+</header>
+<section class="parties">
+  <div><h2>Billed to</h2><p><strong>Emberline Foods</strong><br>Lior Bergström<br>171 Chemin des Vignes<br>EC1V 2NX London</p></div>
+  <div><h2>Delivered to</h2><p>Emberline Foods, warehouse 2<br>135 Mill Road<br>69003 Lyon</p></div>
+</section>
+<table>
+  <thead><tr><th>#</th><th>Description</th><th class=num>Qty</th><th class=num>Unit price</th><th class=num>Amount</th></tr></thead>
+  <tbody><tr><td>1</td><td>Calibration kit</td><td class=num>2</td><td class=num>39,90 €</td><td class=num>79,80 €</td></tr><tr><td>2</td><td>Battery pack</td><td class=num>8</td><td class=num>640,00 €</td><td class=num>5 120,00 €</td></tr><tr><td>3</td><td>Antenna module</td><td class=num>8</td><td class=num>249,00 €</td><td class=num>1 992,00 €</td></tr><tr><td>4</td><td>Battery pack</td><td class=num>4</td><td class=num>4,50 €</td><td class=num>18,00 €</td></tr><tr><td>5</td><td>Antenna module</td><td class=num>1</td><td class=num>640,00 €</td><td class=num>640,00 €</td></tr><tr><td>6</td><td>Firmware licence</td><td class=num>7</td><td class=num>120,00 €</td><td class=num>840,00 €</td></tr><tr><td>7</td><td>Battery pack</td><td class=num>1</td><td class=num>249,00 €</td><td class=num>249,00 €</td></tr><tr><td>8</td><td>Firmware licence</td><td class=num>5</td><td class=num>249,00 €</td><td class=num>1 245,00 €</td></tr><tr><td>9</td><td>Calibration kit</td><td class=num>4</td><td class=num>120,00 €</td><td class=num>480,00 €</td></tr><tr><td>10</td><td>Field sensor</td><td class=num>6</td><td class=num>4,50 €</td><td class=num>27,00 €</td></tr><tr><td>11</td><td>Support plan (month)</td><td class=num>1</td><td class=num>249,00 €</td><td class=num>249,00 €</td></tr><tr><td>12</td><td>Cable 10 m</td><td class=num>1</td><td class=num>85,00 €</td><td class=num>85,00 €</td></tr><tr><td>13</td><td>Gateway unit</td><td class=num>4</td><td class=num>85,00 €</td><td class=num>340,00 €</td></tr><tr><td>14</td><td>Data logger</td><td class=num>1</td><td class=num>120,00 €</td><td class=num>120,00 €</td></tr><tr><td>15</td><td>Support plan (month)</td><td class=num>8</td><td class=num>85,00 €</td><td class=num>680,00 €</td></tr><tr><td>16</td><td>Data logger</td><td class=num>4</td><td class=num>39,90 €</td><td class=num>159,60 €</td></tr><tr><td>17</td><td>Firmware licence</td><td class=num>11</td><td class=num>12,00 €</td><td class=num>132,00 €</td></tr><tr><td>18</td><td>Field sensor</td><td class=num>8</td><td class=num>39,90 €</td><td class=num>319,20 €</td></tr><tr><td>19</td><td>Support plan (month)</td><td class=num>7</td><td class=num>640,00 €</td><td class=num>4 480,00 €</td></tr><tr><td>20</td><td>Mounting bracket</td><td class=num>11</td><td class=num>4,50 €</td><td class=num>49,50 €</td></tr><tr><td>21</td><td>Spare filter</td><td class=num>11</td><td class=num>249,00 €</td><td class=num>2 739,00 €</td></tr><tr><td>22</td><td>Gateway unit</td><td class=num>5</td><td class=num>4,50 €</td><td class=num>22,50 €</td></tr><tr><td>23</td><td>Gateway unit</td><td class=num>6</td><td class=num>249,00 €</td><td class=num>1 494,00 €</td></tr><tr><td>24</td><td>Support plan (month)</td><td class=num>9</td><td class=num>85,00 €</td><td class=num>765,00 €</td></tr><tr><td>25</td><td>Solar panel 40 W</td><td class=num>11</td><td class=num>12,00 €</td><td class=num>132,00 €</td></tr><tr><td>26</td><td>Battery pack</td><td class=num>5</td><td class=num>120,00 €</td><td class=num>600,00 €</td></tr><tr><td>27</td><td>Installation (hour)</td><td class=num>9</td><td class=num>85,00 €</td><td class=num>765,00 €</td></tr><tr><td>28</td><td>Data logger</td><td class=num>1</td><td class=num>85,00 €</td><td class=num>85,00 €</td></tr></tbody>
+  <tfoot>
+    <tr><td colspan=4 class=num>Subtotal</td><td class=num>23 907,60 €</td></tr>
+    <tr><td colspan=4 class=num>VAT 20 %</td><td class=num>4 781,52 €</td></tr>
+    <tr class=total><td colspan=4 class=num>Total due</td><td class=num>28 689,12 €</td></tr>
+  </tfoot>
+</table>
+<section class="terms">
+  <h2>Payment terms</h2>
+  <p>Payment within 30 days by bank transfer to IBAN FR76 3000 6000 0112 3456 7890 189. Standard capacity source client project window risk margin margin structure output approach model trend. Unit output sample supply record volume region share practice unit analysis review supply growth system value network scope delivery stage report variance. Model structure scale standard region schedule record analysis team trend rate share capacity output market unit window.</p>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,19 @@
+/target
+/out
+# Local documents and rendered output
+/fixtures/
+*.pdf
+.DS_Store
+.claude/
+.env
+.env.*
+!.env.example
+.venv/
+/lambda-deployed.json
+/lambda-deployed.md
+# Python binding: `maturin develop` builds the extension in place.
+/python/python/reasyprint/*.so
+/python/python/reasyprint/*.pyd
+/dist
+__pycache__/
+.pytest_cache/

@@ -1,0 +1,332 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  RUST_BACKTRACE: 1
+
+jobs:
+  check:
+    name: fmt, clippy, tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - name: Format
+        run: cargo fmt --all --check
+      # The public benchmark corpus is generated: the committed documents
+      # must be exactly what bench/generate.py writes.
+      - name: Benchmark corpus is up to date
+        run: python3 bench/generate.py && git diff --exit-code -- bench/corpus
+      - name: Clippy
+        run: cargo clippy --all-targets --locked -- -D warnings
+      # A few API tests render without @font-face on purpose, to exercise
+      # the system-font fallback; the runner image ships no fonts.
+      - name: Install a system font
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-dejavu-core
+      - name: Tests
+        run: cargo test --locked
+
+  fuzz:
+    name: Fuzz (generated documents)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: fuzz
+      # Pull requests replay a fixed range of seeds, so a failure is caused
+      # by the change; pushes to main explore a new, disjoint range on every
+      # run (seeds are start + i, so the start moves by far more than the
+      # 600 cases). A failing seed is printed and replays with
+      # REASYPRINT_FUZZ_SEED.
+      - name: Render generated documents
+        env:
+          REASYPRINT_FUZZ_CASES: "600"
+          EVENT_NAME: ${{ github.event_name }}
+          RUN_NUMBER: ${{ github.run_number }}
+        run: |
+          if [ "$EVENT_NAME" = push ]; then
+            export REASYPRINT_FUZZ_START=$(( RUN_NUMBER * 1000000 ))
+          else
+            export REASYPRINT_FUZZ_START=0x5eed
+          fi
+          cargo test --release --locked --test fuzz -- --nocapture
+
+  python:
+    name: Python binding (${{ matrix.python }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        # The abi3 wheel targets 3.10+ (3.9 is end-of-life and no longer on
+        # the runners): test the oldest and a recent version.
+        python: ["3.10", "3.14"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: python
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install maturin and pytest
+        run: python -m pip install --upgrade pip "maturin>=1.7,<2" "pytest>=8"
+      - name: Clippy
+        run: cargo clippy -p reasyprint-python --all-targets --locked -- -D warnings
+      - name: Build the wheel
+        run: maturin build --release --locked -m python/Cargo.toml --out dist
+      - name: Install the wheel
+        run: python -m pip install dist/*.whl
+      # The tests compare the binding's bytes with the CLI's.
+      - name: Build the CLI
+        run: cargo build --release --locked
+      - name: Tests
+        env:
+          REASYPRINT_CLI: target/release/reasyprint
+        run: python -m pytest python/tests -q -rs
+      # Informational: binding vs subprocess latency on Linux, on the
+      # committed documents (shared runners are noisy; compare orders of
+      # magnitude, not single milliseconds).
+      - name: Benchmark on Linux
+        if: matrix.python == '3.14'
+        run: python scripts/bench_python.py target/release/reasyprint tests/conformance/*.html --runs 30
+
+  conformance:
+    name: PDF/A and PDF/UA (veraPDF)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      # Pinned release of the veraPDF greenfield CLI. The Docker image
+      # verapdf/cli only publishes `latest`, so CI installs a fixed version
+      # with the official installer instead.
+      VERAPDF_VERSION: "1.30"
+      VERAPDF_PATCH: "4"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: release
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Cache veraPDF
+        id: verapdf-cache
+        uses: actions/cache@v6
+        with:
+          path: ~/verapdf
+          key: verapdf-${{ env.VERAPDF_VERSION }}.${{ env.VERAPDF_PATCH }}
+      - name: Install veraPDF
+        if: steps.verapdf-cache.outputs.cache-hit != 'true'
+        run: |
+          release="${VERAPDF_VERSION}.${VERAPDF_PATCH}"
+          workdir=$(mktemp -d)
+          curl --fail --silent --show-error --location --retry 3 \
+            --output "$workdir/installer.zip" \
+            "https://software.verapdf.org/releases/${VERAPDF_VERSION}/verapdf-greenfield-${release}-installer.zip"
+          unzip -q "$workdir/installer.zip" -d "$workdir"
+          # Unattended IzPack install of the CLI pack only.
+          cat > "$workdir/auto-install.xml" <<EOF
+          <?xml version="1.0" encoding="UTF-8" standalone="no"?>
+          <AutomatedInstallation langpack="eng">
+            <com.izforge.izpack.panels.htmlhello.HTMLHelloPanel id="welcome"/>
+            <com.izforge.izpack.panels.target.TargetPanel id="install_dir">
+              <installpath>$HOME/verapdf</installpath>
+            </com.izforge.izpack.panels.target.TargetPanel>
+            <com.izforge.izpack.panels.packs.PacksPanel id="sdk_pack_select">
+              <pack index="0" name="veraPDF GUI" selected="false"/>
+              <pack index="1" name="veraPDF CLI" selected="true"/>
+              <pack index="2" name="veraPDF Documentation" selected="false"/>
+              <pack index="3" name="veraPDF Sample Plugins" selected="false"/>
+            </com.izforge.izpack.panels.packs.PacksPanel>
+            <com.izforge.izpack.panels.install.InstallPanel id="install"/>
+            <com.izforge.izpack.panels.finish.FinishPanel id="finish"/>
+          </AutomatedInstallation>
+          EOF
+          java -jar "$workdir/verapdf-greenfield-${release}/verapdf-izpack-installer-${release}.jar" \
+            "$workdir/auto-install.xml"
+      - name: veraPDF version
+        run: ~/verapdf/verapdf --version
+      - name: Build
+        run: cargo build --release --locked
+      # SVG text uses the document's @font-face faces; a system font stays
+      # installed as the fallback for families no rule declares.
+      - name: Install a system font
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-dejavu-core
+      - name: Render and validate
+        run: VERAPDF="$HOME/verapdf/verapdf" scripts/verapdf.sh target/conformance
+      - name: Upload PDFs and reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: conformance
+          path: target/conformance
+          if-no-files-found: ignore
+
+  wheels:
+    name: Wheel (manylinux ${{ matrix.target }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [x86_64, aarch64]
+    steps:
+      - uses: actions/checkout@v7
+      # manylinux2014 (glibc 2.17) so that one wheel loads on every Lambda
+      # Python runtime: 3.10 and 3.11 run on Amazon Linux 2 (glibc 2.26),
+      # 3.12+ on Amazon Linux 2023 (glibc 2.34). The `wheel` profile strips
+      # the debug info the release profile keeps for profiling.
+      - uses: PyO3/maturin-action@v1
+        with:
+          target: ${{ matrix.target }}
+          manylinux: "2014"
+          working-directory: python
+          args: --profile wheel --locked --out dist
+      - name: Wheel size
+        run: ls -l python/dist/*.whl && unzip -l python/dist/*.whl | grep '\.so'
+      - uses: actions/upload-artifact@v7
+        with:
+          name: wheel-linux-${{ matrix.target }}
+          path: python/dist/*.whl
+          if-no-files-found: error
+
+  lambda:
+    name: Lambda image (python ${{ matrix.python }}, ${{ matrix.arch }})
+    needs: wheels
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Amazon Linux 2 (glibc 2.26) and Amazon Linux 2023 (glibc 2.34).
+          - { python: "3.11", arch: x86_64, platform: linux/amd64, mode: "" }
+          - { python: "3.13", arch: x86_64, platform: linux/amd64, mode: "" }
+          # Emulated: the wheel must load and render; timings would be
+          # meaningless, so none are taken.
+          - { python: "3.13", arch: aarch64, platform: linux/arm64, mode: "--check-only" }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: wheel-linux-${{ matrix.arch }}
+          path: dist
+      - if: matrix.arch == 'aarch64'
+        uses: docker/setup-qemu-action@v4
+        with:
+          platforms: arm64
+      # The wheel is installed the way a deployment package vendors it
+      # (pip --target, then PYTHONPATH), in the AWS Lambda base image.
+      - name: Install and run in public.ecr.aws/lambda/python:${{ matrix.python }}
+        run: |
+          set -o pipefail
+          docker run --rm --platform ${{ matrix.platform }} \
+            --entrypoint /bin/sh \
+            -v "$PWD:/repo:ro" -w /repo \
+            public.ecr.aws/lambda/python:${{ matrix.python }} -c '
+              set -e
+              python3 -m pip install --quiet --no-index --target /tmp/task /repo/dist/*.whl
+              PYTHONPATH=/tmp/task python3 scripts/lambda_bench.py \
+                tests/conformance/multilingual.html tests/conformance/report.html \
+                bench/corpus/*.html \
+                --runs 30 --cold-runs 10 ${{ matrix.mode }}
+            ' | tee lambda.md
+          {
+            echo "### Lambda python ${{ matrix.python }} (${{ matrix.arch }})"
+            echo
+            cat lambda.md
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  lambda-native:
+    name: Lambda native runtime (provided.al2023, x86_64)
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: lambda
+      - name: Clippy and tests
+        run: |
+          cargo clippy -p reasyprint-lambda --all-targets --locked -- -D warnings
+          cargo test -p reasyprint-lambda --locked
+      # Built in Amazon Linux 2023 itself, so that `bootstrap` links the
+      # glibc of the provided.al2023 runtime (2.34) and its allocator: a
+      # static musl build is portable but its malloc is slow for the
+      # renderer's many small allocations.
+      - name: Build bootstrap in amazonlinux:2023
+        run: |
+          mkdir -p dist
+          docker run --rm -v "$PWD:/src:ro" -v "$PWD/dist:/dist" amazonlinux:2023 sh -c '
+            set -e
+            dnf install -y -q gcc tar >/dev/null
+            curl --proto "=https" --tlsv1.2 -sSf https://sh.rustup.rs \
+              | sh -s -- -y -q --profile minimal --default-toolchain stable
+            . "$HOME/.cargo/env"
+            mkdir /build
+            cd /src
+            tar --exclude=./target --exclude=./.git -cf - . | tar -xf - -C /build
+            cd /build
+            cargo build --locked -p reasyprint-lambda --profile lambda
+            cp target/lambda/bootstrap /dist/bootstrap
+            ldd --version | head -1
+          '
+          # The highest glibc symbol version the binary needs.
+          objdump -T dist/bootstrap | grep -o "GLIBC_[0-9.]*" | sort -uV | tail -1
+      - name: Package
+        run: |
+          mkdir -p package/bench package/tests/fonts
+          cp dist/bootstrap package/
+          cp -R bench/corpus bench/fonts package/bench/
+          cp tests/fonts/DejaVuSans.ttf package/tests/fonts/
+          (cd package && zip -qr9 ../reasyprint-lambda-x86_64.zip .)
+          ls -l reasyprint-lambda-x86_64.zip
+      - uses: actions/upload-artifact@v7
+        with:
+          name: reasyprint-lambda-x86_64
+          path: reasyprint-lambda-x86_64.zip
+          if-no-files-found: error
+      # Each corpus document in a fresh container of the Lambda base image,
+      # under its Runtime Interface Emulator: one first invocation, then 10
+      # warm renders; then one request with the HTML inline.
+      - name: Run in public.ecr.aws/lambda/provided:al2023
+        run: |
+          set -o pipefail
+          python3 scripts/lambda_native_bench.py package \
+            bench/corpus/accessible.html bench/corpus/catalog.html bench/corpus/contract.html \
+            bench/corpus/dashboard.html bench/corpus/invoice.html bench/corpus/ledger.html \
+            bench/corpus/letter.html bench/corpus/multilingual.html bench/corpus/newsletter.html \
+            bench/corpus/report.html \
+            --runs 10 | tee lambda-native.md
+          {
+            echo "### Lambda native runtime (provided.al2023, x86_64)"
+            echo
+            cat lambda-native.md
+          } >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,207 @@
+{
+  "machine": "macOS-27.3-arm64-arm-64bit",
+  "load_average": 3.994140625,
+  "documents": {
+    "accessible": {
+      "pages": 2,
+      "warm_ms": 1.96,
+      "warm_uncompressed_ms": 1.62,
+      "fresh_ms": 15.784875024110079,
+      "peak_rss_mb": 11.583488,
+      "size_kb": 36.037,
+      "weasyprint": {
+        "pages": 2,
+        "warm_ms": 41.41641699243337,
+        "fresh_ms": 387.6222500111908
+      },
+      "fidelity": {
+        "worst_page_pct": 0.201,
+        "pages_ours": 2,
+        "pages_ref": 2,
+        "spans_off": 0,
+        "worst_delta_pt": 0.28
+      }
+    },
+    "catalog": {
+      "pages": 6,
+      "warm_ms": 5.7,
+      "warm_uncompressed_ms": 4.33,
+      "fresh_ms": 16.561208001803607,
+      "peak_rss_mb": 13.02528,
+      "size_kb": 64.396,
+      "weasyprint": {
+        "pages": 6,
+        "warm_ms": 462.3871250078082,
+        "fresh_ms": 805.742958036717
+      },
+      "fidelity": {
+        "worst_page_pct": 8.59,
+        "pages_ours": 6,
+        "pages_ref": 6,
+        "spans_off": 279,
+        "worst_delta_pt": 10.0
+      }
+    },
+    "contract": {
+      "pages": 10,
+      "warm_ms": 11.05,
+      "warm_uncompressed_ms": 8.35,
+      "fresh_ms": 22.25633297348395,
+      "peak_rss_mb": 14.680064,
+      "size_kb": 66.769,
+      "weasyprint": {
+        "pages": 10,
+        "warm_ms": 185.4526670067571,
+        "fresh_ms": 544.9707499938086
+      },
+      "fidelity": {
+        "worst_page_pct": 16.617,
+        "pages_ours": 10,
+        "pages_ref": 10,
+        "spans_off": 351,
+        "worst_delta_pt": 593.0
+      }
+    },
+    "dashboard": {
+      "pages": 1,
+      "warm_ms": 1.89,
+      "warm_uncompressed_ms": 1.57,
+      "fresh_ms": 12.02308398205787,
+      "peak_rss_mb": 11.14112,
+      "size_kb": 34.993,
+      "weasyprint": {
+        "pages": 1,
+        "warm_ms": 67.44412501575425,
+        "fresh_ms": 410.51104199141264
+      },
+      "fidelity": {
+        "worst_page_pct": 0.002,
+        "pages_ours": 1,
+        "pages_ref": 1,
+        "spans_off": 0,
+        "worst_delta_pt": 0.03
+      }
+    },
+    "invoice": {
+      "pages": 2,
+      "warm_ms": 3.07,
+      "warm_uncompressed_ms": 2.18,
+      "fresh_ms": 12.15879200026393,
+      "peak_rss_mb": 11.583488,
+      "size_kb": 39.814,
+      "weasyprint": {
+        "pages": 2,
+        "warm_ms": 92.4502499983646,
+        "fresh_ms": 464.35825002845377
+      },
+      "fidelity": {
+        "worst_page_pct": 0.479,
+        "pages_ours": 2,
+        "pages_ref": 2,
+        "spans_off": 0,
+        "worst_delta_pt": 0.25
+      }
+    },
+    "ledger": {
+      "pages": 51,
+      "warm_ms": 224.24,
+      "warm_uncompressed_ms": 133.53,
+      "fresh_ms": 248.08325001504272,
+      "peak_rss_mb": 135.790592,
+      "size_kb": 866.349,
+      "weasyprint": {
+        "pages": 51,
+        "warm_ms": 9236.60641600145,
+        "fresh_ms": 8556.016582995653
+      },
+      "fidelity": {
+        "worst_page_pct": 1.915,
+        "pages_ours": 51,
+        "pages_ref": 51,
+        "spans_off": 0,
+        "worst_delta_pt": 0.14
+      }
+    },
+    "letter": {
+      "pages": 1,
+      "warm_ms": 1.96,
+      "warm_uncompressed_ms": 1.59,
+      "fresh_ms": 12.944874993991107,
+      "peak_rss_mb": 10.289152,
+      "size_kb": 40.296,
+      "weasyprint": {
+        "pages": 1,
+        "warm_ms": 25.709541980177164,
+        "fresh_ms": 392.7803750266321
+      },
+      "fidelity": {
+        "worst_page_pct": 3.855,
+        "pages_ours": 1,
+        "pages_ref": 1,
+        "spans_off": 24,
+        "worst_delta_pt": 0.11
+      }
+    },
+    "multilingual": {
+      "pages": 1,
+      "warm_ms": 1.83,
+      "warm_uncompressed_ms": 1.48,
+      "fresh_ms": 9.649540996178985,
+      "peak_rss_mb": 10.48576,
+      "size_kb": 39.203,
+      "weasyprint": {
+        "pages": 1,
+        "warm_ms": 33.86212501209229,
+        "fresh_ms": 380.61841699527577
+      },
+      "fidelity": {
+        "worst_page_pct": 0.305,
+        "pages_ours": 1,
+        "pages_ref": 1,
+        "spans_off": 21,
+        "worst_delta_pt": 72.16
+      }
+    },
+    "newsletter": {
+      "pages": 6,
+      "warm_ms": 11.56,
+      "warm_uncompressed_ms": 8.85,
+      "fresh_ms": 22.981707996223122,
+      "peak_rss_mb": 14.434304,
+      "size_kb": 79.198,
+      "weasyprint": {
+        "pages": 6,
+        "warm_ms": 469.65358400484547,
+        "fresh_ms": 763.1132079986855
+      },
+      "fidelity": {
+        "worst_page_pct": 21.537,
+        "pages_ours": 6,
+        "pages_ref": 6,
+        "spans_off": 988,
+        "worst_delta_pt": 302.73
+      }
+    },
+    "report": {
+      "pages": 21,
+      "warm_ms": 18.87,
+      "warm_uncompressed_ms": 13.77,
+      "fresh_ms": 32.650957989972085,
+      "peak_rss_mb": 18.432,
+      "size_kb": 100.152,
+      "weasyprint": {
+        "pages": 21,
+        "warm_ms": 522.5566249573603,
+        "fresh_ms": 888.0452919984236
+      },
+      "fidelity": {
+        "worst_page_pct": 3.754,
+        "pages_ours": 21,
+        "pages_ref": 21,
+        "spans_off": 214,
+        "worst_delta_pt": 0.11
+      }
+    }
+  },
+  "weasyprint": "69.0"
+}

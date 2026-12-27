@@ -1,0 +1,19 @@
+[package]
+name = "reasyprint-python"
+version = "0.1.0"
+edition = "2024"
+description = "Python binding for reasyprint, an HTML/CSS paged-media to PDF renderer"
+license = "MIT"
+repository = "https://github.com/Thenkei/reasyprint-rs"
+publish = false
+
+[lib]
+# The extension module is `reasyprint._native`; the pure-Python package
+# `reasyprint` re-exports it next to the type stubs.
+name = "_native"
+crate-type = ["cdylib"]
+
+[dependencies]
+reasyprint = { path = ".." }
+# abi3: one wheel per platform for every CPython from 3.10 on.
+pyo3 = { version = "0.30.1", features = ["abi3-py310"] }
